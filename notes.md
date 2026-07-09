@@ -1,43 +1,357 @@
-# Concepts and explanations.
--- Agentic Engineering
--- Context Engineering :
-Six types of context : 
--- Instructions : Defining the Agents core boundries and persona.
--- Knowledge    : API, Software Architecture Diagrams, Databse, Style guides, 
--- Memory       : stopping the endless trials and error loops in Vibe coding (in context of not knowing coding and BTS of it)
-                : because memory give access to the Agend about short-term session logs which ended before prompts and also about long term project state
--- Examples     : It gives the agent about reference pattern about producing good code and also show the reference of good code from repo and it does not start from scratch.
+# Day 1 – Agentic Engineering (Google's 5-Day Vibe Coding & Agentic Engineering Course)
 
--- Tools and Guardrials : Tools are exact API's, CLI's or file system that agent phisically allows to touch.
-                        : and guardrials are the interceptors.
-                        (If agent is tries to delete an database to solve storage issue then well educated or trained guardrial catch that intent and stops it.)
-    [so developer need to seperate the static context from dynamic context]
+## Agentic Engineering
 
-** static context is the information that is already lodaded in AI's brain for that project.
-so if i copy all the repo and diagrams and paste it into static context that produces new issue called Context Rot.
+Agentic Engineering is about building **AI systems**, not just using an LLM. The LLM is only one component of the entire system. The complete agent consists of:
 
-if LLM is trained on the big data i mean millions of tokens and then i give the entire project to the LLM then out of the sheer volume of the tokens provided already, the user tokens get out as noises so i causes the errors that completly out of the context for the project, thats why it is very important to write the Dynamic context
+> **Agent = Model + Harness System**
 
-**Factory Model** :
-As a developers we are focusing on the developing machines that produces the output so the code is the only byproduct of the system. example in factory where engineers fix the machines so these machines will work perfectly and make an perfect car and engineers take care of the machines, QA, and other dept machines so car came out perfectly. As a engineer i wanna look at the anatomy of the model, not think the LLM is the system, it is just an part of that system: so agent is the model + harness system.
+The model is just the raw engine. The harness provides the steering wheel, brakes, gears, middleware, tools, memory, guardrails, and everything required for the system to function correctly.
 
-**Agent Drift** : agent loses its main plot and goes into the bad logic.
+---
 
-By optimizing the context, the middleware translators and the tool definations. by doing this the team of one model achive from position 30 to 5, just by upgrading the harnessing around it. Developer should care about the AI model hallucinating.
-Model is the raw engine, harnessing that model provides the steering wheel, gears, breaks etc so car functions well.
-Based on operation developers do there are two types : conductor and orchastrator.
+# Context Engineering
 
-Conductor mode is direct interaction of line by line debugging of code by the agent while developer review it. where
-orchastrator mode is the give the commands to the tools and then wait for long response then review it, it is for massive system.
+Context Engineering is the process of giving an AI agent the **right context at the right time**, instead of dumping everything into the prompt.
 
-so switching between these modes developer usually face of the problem called the 80% problem. 
-so agent produces almost 80% of the boilerplate code of the project and remeaning 20% is what the edge cases, specific business logic, the subtle system integration, where developer need to know the underhood of the system that model is not possesed yet.
+### Six Types of Context
 
-AI is not taking job, it just make automate the 80% of the architecture and free human to focus on the remeaning 20% of the work where truly knowledge of architecture judgement is required.
+## 1. Instructions
 
-So finally transition from vibe coding to Agentic engineering is essentials in upcoming world. need to focus on the token economy : capital expanditure CapEx : upfront cost to build and operational expenditure OpEx : ongoing cost to run and maintain the system so 
-Vibe Coding is low CapEx but high OpEx : low time to develop code but dificult to maintain
-Agentic Coding is high CapEx but low OpEx : significant work to develop code but easy to maintain and structure later.
+Instructions define the agent's core boundaries and persona.
 
-so via vibe coding you built an app but later it become very hard to maintain and burn tokens to validate it and remove the bugs and errors.
-but agentic coding you put significant hours on engineering and setting the stuff in .nd files and built an context, that later ship the feature and code in no time and later you can optimize the OpEx later via Intelligent Model Routing and it burns very low tokens.
+They answer questions like:
+
+* What is the agent allowed to do?
+* What should it never do?
+* How should it behave?
+* What coding style should it follow?
+
+This acts as the operating manual for the agent.
+
+---
+
+## 2. Knowledge
+
+Knowledge is all the reference material the agent can use.
+
+Examples:
+
+* APIs
+* Software architecture diagrams
+* Database schemas
+* Documentation
+* Coding standards
+* Style guides
+* Internal project documentation
+
+Knowledge tells the agent **how the system is built**.
+
+---
+
+## 3. Memory
+
+Memory prevents endless trial-and-error loops during vibe coding.
+
+Instead of forgetting everything after each prompt, memory gives the agent access to:
+
+### Short-term Memory
+
+* Previous session logs
+* Recent conversations
+* Temporary decisions
+
+### Long-term Memory
+
+* Project state
+* Previous implementations
+* Design decisions
+* Learned project patterns
+
+Without memory, the agent repeatedly solves the same problems.
+
+---
+
+## 4. Examples
+
+Examples teach the agent **patterns instead of instructions**.
+
+Rather than starting from scratch every time, examples provide:
+
+* Good code from the repository
+* Reference implementations
+* Existing project patterns
+* Preferred architecture
+
+The agent learns how good code looks inside the project.
+
+---
+
+## 5. Tools
+
+Tools are the actual things the agent is physically allowed to use.
+
+Examples:
+
+* APIs
+* CLI commands
+* File system
+* Database access
+* Git
+* Deployment systems
+
+The agent cannot perform actions outside the tools it has access to.
+
+---
+
+## 6. Guardrails
+
+Guardrails act as intelligent interceptors.
+
+Example:
+
+If an agent decides to delete an entire database to solve a storage issue, a well-designed guardrail recognizes the dangerous intent and blocks the action.
+
+Guardrails protect the project from unsafe decisions.
+
+---
+
+# Static Context vs Dynamic Context
+
+One important responsibility of the developer is separating **Static Context** from **Dynamic Context**.
+
+## Static Context
+
+Static context is information already loaded into the agent for the project.
+
+Examples:
+
+* Architecture documents
+* Style guides
+* Coding conventions
+* Project documentation
+
+---
+
+### Context Rot
+
+If I simply copy the entire repository, every diagram, and every document into the prompt, a new problem appears:
+
+**Context Rot**
+
+LLMs already process millions of tokens internally. If I also provide the entire project, the important user request becomes tiny compared to the huge amount of context.
+
+As a result:
+
+* Important instructions become noise.
+* The model starts making irrelevant decisions.
+* Errors become unrelated to the actual project.
+
+This is why writing **good Dynamic Context** is extremely important.
+
+Dynamic context should only include the information needed for the current task.
+
+---
+
+# Factory Model
+
+As developers, we should think like factory engineers.
+
+A factory engineer doesn't directly build every car.
+
+Instead, they improve:
+
+* Machines
+* Quality Assurance
+* Production systems
+* Manufacturing process
+
+When the machines are excellent, great cars are produced automatically.
+
+Similarly:
+
+The code is only a **byproduct**.
+
+Our real job is designing the AI system that consistently produces high-quality code.
+
+We should understand the anatomy of the system rather than believing the LLM itself is the whole system.
+
+---
+
+# Agent Drift
+
+Agent Drift happens when the agent loses its original objective and starts following incorrect logic.
+
+Instead of fixing the model itself, improvements often come from optimizing:
+
+* Context
+* Middleware
+* Tool definitions
+* Memory
+* Guardrails
+
+A team mentioned that simply improving the harness around the model moved their ranking from **Position 30 to Position 5**, without changing the underlying model.
+
+This shows that developers should care as much about the surrounding system as they do about the LLM itself.
+
+---
+
+# Harness vs Model
+
+The model is simply the engine.
+
+The harness adds:
+
+* Steering wheel
+* Brakes
+* Gearbox
+* Navigation
+* Safety systems
+
+Without the harness, the engine alone cannot drive the car.
+
+Likewise, a powerful LLM without proper context engineering is still unreliable.
+
+---
+
+# Two Working Modes
+
+Depending on the operation, developers work in two different modes.
+
+## Conductor Mode
+
+Conductor mode is interactive.
+
+The developer works with the agent step by step.
+
+Typical workflow:
+
+* Write code
+* Review
+* Debug
+* Modify
+* Continue
+
+The developer stays involved throughout the process.
+
+---
+
+## Orchestrator Mode
+
+Orchestrator mode is more autonomous.
+
+The developer gives high-level instructions.
+
+The agent:
+
+* Calls tools
+* Executes long workflows
+* Performs multiple operations
+* Returns after completing the task
+
+The developer reviews the final output instead of supervising every step.
+
+This mode is better suited for large systems.
+
+---
+
+# The 80% Problem
+
+AI agents usually generate around **80%** of a project.
+
+That includes:
+
+* Boilerplate
+* Repetitive code
+* Common architecture
+* Standard implementations
+
+The remaining **20%** is where developers still add the most value.
+
+That 20% includes:
+
+* Edge cases
+* Business logic
+* System integration
+* Architecture decisions
+* Engineering judgment
+
+This is where deep understanding of the system is still required.
+
+AI doesn't eliminate software engineering—it automates much of the repetitive work so developers can focus on the difficult engineering decisions.
+
+---
+
+# Vibe Coding vs Agentic Engineering
+
+The transition from Vibe Coding to Agentic Engineering is becoming increasingly important.
+
+A major concept here is the **Token Economy**.
+
+There are two costs:
+
+## CapEx (Capital Expenditure)
+
+The upfront investment required to build the system.
+
+## OpEx (Operational Expenditure)
+
+The ongoing cost required to run, maintain, and improve the system.
+
+---
+
+## Vibe Coding
+
+* Low CapEx
+* High OpEx
+
+You can build an application quickly.
+
+However, over time it becomes:
+
+* Difficult to maintain
+* Expensive in token usage
+* Hard to debug
+* Difficult to validate
+
+You continue burning tokens trying to understand and fix the system.
+
+---
+
+## Agentic Engineering
+
+* High CapEx
+* Low OpEx
+
+You invest significant effort upfront by building:
+
+* Context
+* Memory
+* `.md` files
+* Documentation
+* Tool definitions
+* Guardrails
+* Architecture
+
+Once the system is engineered properly, shipping new features becomes much faster.
+
+Later, operational costs can be further reduced through **Intelligent Model Routing**, efficient context management, and optimized token usage.
+
+---
+
+# Final Takeaway
+
+Vibe Coding is great for quickly building something.
+
+Agentic Engineering is about building a system that continues producing high-quality software efficiently over time.
+
+Instead of only writing prompts, developers should engineer:
+
+* Context
+* Memory
+* Tools
+* Guardrails
+* Middleware
+* Harnesses
+
+The future isn't just prompting an LLM—it's designing the entire system around it.
