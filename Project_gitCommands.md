@@ -420,3 +420,13 @@ Both perform the same actions.
 | `git log --oneline` | Show commit history |
 | `git switch main` | Modern branch switching |
 | `git switch -c feature` | Modern branch creation and switching |
+
+
+## Command
+
+```bash
+git push origin -u <branch name>
+```
+so again next time i dont specify the `-u`.
+
+publish or push changes to the branch.
